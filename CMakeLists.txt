@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
+project(cpp_grid_game LANGUAGES CXX)
+
+find_package(Threads REQUIRED)
+add_executable(grid-game main.cpp)
+target_compile_features(grid-game PRIVATE cxx_std_14)
+target_link_libraries(grid-game PRIVATE Threads::Threads)
+enable_testing()
+add_test(NAME grid-game-tests COMMAND grid-game --test)
+set_tests_properties(grid-game-tests PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
